@@ -15,7 +15,7 @@
 //   <= -1%) only an exceptional score (>2%) may enter.
 // Exit whole position: -3.5% vs cost, -4.5% from peak close since entry, EMA break with
 //   ret(6h) < -0.5%, ret(6h) < -2%, or +12% gain with ret(3h) < 0.
-// Guardrail (>=8 trades): thresholds relax late if fills are short, and from bar 40 a
+// Guardrail (>=8 trades): thresholds relax late if fills are short, and from bar 36 a
 //   small rotation trade (best unheld at 10% of equity, else sell weakest held) runs
 //   every 4 bars until the count is safe.
 // Sizing: 24/20/16/12% of equity by rank times regime factor, capped by harness weight
@@ -149,7 +149,7 @@ await runBars({
     }
 
     // Minimum-trades guardrail rotation.
-    if (orders.length === 0 && state.seq >= 40 && state.seq % 4 === 0 && fills < 8 && symbols.length > 0) {
+    if (orders.length === 0 && state.seq >= 36 && state.seq % 4 === 0 && fills < 8 && symbols.length > 0) {
       const unheld = symbols.filter((s) => !state.positions.has(s) && fresh.has(s)).sort(byScoreDesc(scores));
       if (unheld.length > 0) {
         let amount = state.equity / 10n;
